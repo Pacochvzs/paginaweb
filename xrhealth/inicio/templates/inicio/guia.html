@@ -1,0 +1,67 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}{{ guia.titulo }} - XR-Health Training{% endblock %}
+
+{% block contenido %}
+
+ <div style="padding-top: 72px;"></div>
+
+<section class="page-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary fs-6 mb-3">
+                <i class="fas fa-book-open me-2"></i>Guía Interactiva
+            </span>
+            <h2 class="section-heading text-uppercase">{{ guia.titulo }}</h2>
+            <p class="section-subheading text-muted">{{ guia.descripcion }}</p>
+        </div>
+{% for paso in pasos %}
+        <div class="row align-items-center mb-5 pb-4
+                {% if not forloop.last %}border-bottom{% endif %}">
+            <div class="col-lg-1 text-center mb-3 mb-lg-0">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center
+                        justify-content-center mx-auto fw-bold fs-4"
+                    style="width: 60px; height: 60px;">
+{{ paso.orden }}
+                </div>
+            </div>
+        <div class="col-lg-{% if paso.imagen or paso.video_url %}5{% else %}11{% endif %}">
+            <h4 class="fw-bold">{{ paso.titulo }}</h4>
+                <p class="text-muted">{{ paso.descripcion }}</p>
+        </div>
+{% if paso.imagen and not paso.video_url %}
+        <div class="col-lg-6 text-center">
+            <img src="{{ paso.imagen.url }}"
+                class="img-fluid rounded shadow"
+                alt="{{ paso.titulo }}"
+                style="max-height: 300px; object-fit: cover;">
+        </div>
+{% endif %}
+
+{% if paso.video %}
+        <div class="col-lg-6">
+            <video class="w-100 rounded shadow"
+                    controls
+                    style="max-height: 350px;">
+                <source src="{{ paso.video.url }}" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+{% endif %}
+        </div>
+{% empty %}
+        <div class="text-center py-5">
+            <i class="fas fa-list-ol fa-4x text-muted mb-3"></i>
+            <p class="text-muted">Esta guía aún no tiene pasos registrados.</p>
+        </div>
+{% endfor %}
+
+        <div class="text-center mt-4">
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Volver</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

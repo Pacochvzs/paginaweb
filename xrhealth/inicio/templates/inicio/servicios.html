@@ -1,0 +1,68 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}Servicios de Certificación - XR-Health Training{% endblock %}
+
+{% block contenido %}
+
+ <div style="padding-top: 72px;"></div>
+
+    <section class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Servicios de Certificación</h2>
+                <h3 class="section-subheading text-muted">
+                    Obtén tu certificación oficial en primeros auxilios con nuestros programas permanentes.
+                    <p class="text-muted mt-3">Para conocer más detalles del lugar y la fecha, acude a nuestra sede en Morelia, Michoacán.</p>
+                </h3>
+            </div>
+
+            <div class="row">
+                {% for servicio in servicios %}
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        {% if servicio.imagen %}
+                            <img src="{{ servicio.imagen.url }}" class="card-img-top"
+                                 alt="{{ servicio.nombre }}" style="height: 220px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-primary text-white d-flex align-items-center justify-content-center"
+                                 style="height: 220px;">
+                                <i class="fas fa-certificate fa-4x"></i>
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ servicio.nombre }}</h5>
+                            <p class="card-text text-muted flex-grow-1">{{ servicio.descripcion }}</p>
+                            <hr>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fs-5 fw-bold text-primary">${{ servicio.costo }} MXN</span>
+                                <a href="{% url 'detalle_servicio' servicio.id %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-info-circle me-1"></i>Ver Detalles
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-certificate fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No hay servicios disponibles por el momento.</h4>
+                    <p class="text-muted">Vuelve a visitarnos pronto.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+{% endblock %}
