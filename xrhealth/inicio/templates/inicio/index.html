@@ -1,0 +1,184 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}Inicio - XR-Health Training{% endblock %}
+
+{% block navbar_style %}
+
+{% endblock %}
+
+{% block estilos_extra %}
+<style>
+    header.masthead {      
+        background-image:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+             url("{% static 'inicio/img/fondo.jpg' %}"); 
+    }
+</style>
+{% endblock %}
+{% block contenido %}
+    <header class="masthead">
+        <div class="container">
+            <div class="masthead-subheading">Bienvenido a XR-Health Training</div>
+            <div class="masthead-heading text-uppercase">El Futuro de los Primeros Auxilios</div>
+            <a class="btn btn-primary btn-xl text-uppercase" href="#team">Más Información</a>
+        </div>
+    </header>
+
+    <section class="page-section bg-light" id="portfolio">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Eventos Próximos</h2>
+                <h3 class="section-subheading text-muted">
+                    Capacitaciones grupales gratuitas. ¡Regístrate y aprende!
+                </h3>
+            </div>
+
+            <div class="row">
+                {% for evento in proximos %}
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <div class="card h-100 shadow-sm">
+                            {% if evento.imagen %}
+                                <img src="{{ evento.imagen.url }}" class="card-img-top" alt="{{ evento.nombre }}" style="height: 200px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-primary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fas fa-calendar-alt fa-4x"></i>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ evento.nombre }}</h5>
+                                <p class="text-muted">{{ evento.descripcion }}</p>
+                                <p><i class="fas fa-calendar me-2"></i>{{ evento.fecha }}</p>
+                                <p><i class="fas fa-map-marker-alt me-2"></i>{{ evento.lugar }}</p>
+                                <a href="{% url 'detalle_evento' evento.id %}" class="btn btn-primary btn-sm w-100">
+                                    Ver Detalles e Inscribirse
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No hay eventos próximos por el momento.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'eventos_proximos' %}" class="btn btn-outline-primary">Ver Todos los Eventos Próximos</a>
+            </div>
+        </div>
+    </section>
+    <section class="page-section" id="about">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Eventos Realizados</h2>
+                <h3 class="section-subheading text-muted">
+                    Conoce nuestras capacitaciones pasadas.
+                </h3>
+            </div>
+
+            <div class="row">
+                {% for evento in realizados %}
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if evento.imagen %}
+                            <img src="{{ evento.imagen.url }}" class="card-img-top" alt="{{ evento.nombre }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-check-circle fa-4x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ evento.nombre }}</h5>
+                            <p class="text-muted">{{ evento.descripcion }}</p>
+                            <p><i class="fas fa-calendar me-2"></i>{{ evento.fecha }}</p>
+                            <p><i class="fas fa-map-marker-alt me-2"></i>{{ evento.lugar }}</p>
+                            <a href="{% url 'detalle_realizado' evento.id %}" class="btn btn-outline-secondary btn-sm w-100">
+                                Ver Inscritos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No hay eventos realizados registrados aún.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'eventos_realizados' %}" class="btn btn-outline-secondary">Ver Todos los Eventos Realizados</a>
+            </div>
+        </div>
+    </section>
+    <section class="page-section bg-light" id="team">
+        <div class="container py-5">
+<div class="text-center mb-5">
+    <h2 class="section-heading text-uppercase">Sobre Nosotros</h2>
+    
+    <div class="mx-auto" style="max-width: 820px;">
+        <h3 class="section-subheading text-muted">
+            XR-Health Training es una empresa dedicada a la capacitación en protocolos de atención 
+            y primeros auxilios, con el firme compromiso de preparar a la comunidad ante cualquier emergencia.
+        </h3>        
+        <p class="section-subheading text-muted mt-3">
+            Combinamos experiencia práctica, tecnología inmersiva y un enfoque pedagógico innovador 
+            para garantizar que cada participante adquiera conocimientos aplicables de forma inmediata 
+            y con alta retención.
+        </p>
+    </div>
+</div>
+
+    <div class="row justify-content-center g-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm hover-shadow transition-all">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-bullseye fa-4x text-primary mb-4"></i>
+                    <h4 class="card-title fw-bold mb-3">Misión</h4>
+                    <p class="text-muted">
+                        En XR-Health Training nuestra misión es proporcionar capacitación de excelencia 
+                        en primeros auxilios y protocolos de atención médica básica, utilizando metodologías 
+                        innovadoras. Buscamos brindar las herramientas necesarias para actuar de manera rápida, 
+                        segura y efectiva ante cualquier emergencia.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm hover-shadow transition-all">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-eye fa-4x text-primary mb-4"></i>
+                    <h4 class="card-title fw-bold mb-3">Visión</h4>
+                    <p class="text-muted">
+                        Aspiramos a convertirnos en la empresa líder en capacitación de primeros auxilios 
+                        en Michoacán y de México. Queremos ser reconocidos por transformar 
+                        la forma en que las personas aprenden y aplican técnicas de atención médica 
+                        integrando tecnología.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm hover-shadow transition-all">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-map-marker-alt fa-4x text-primary mb-4"></i>
+                    <h4 class="card-title fw-bold mb-3">Ubicación</h4>
+                    <p class="text-muted">
+                        XR-Health Training tiene su sede en Morelia, Michoacán, México. Desde nuestra base 
+                        en la capital michoacana, ofrecemos tanto capacitaciones presenciales como una 
+                        completa plataforma digital accesible desde cualquier lugar. Atendemos a toda la 
+                        región de Michoacán y extendemos nuestros servicios a nivel nacional.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+    </section>
+
+{% endblock %}

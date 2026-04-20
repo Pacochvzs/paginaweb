@@ -1,0 +1,72 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}Contacto - XR-Health Training{% endblock %}
+
+{% block contenido %}
+
+<div style="padding-top: 72px;"></div>
+
+<section class="page-section" id="contact">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase">Contáctanos</h2>
+            <h3 class="section-subheading text-muted">
+                Si tienes dudas o comentarios, compártelos con nosotros.
+            </h3>
+        </div>
+{% if mensaje_enviado %}
+
+        <div class="alert alert-success text-center" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            ¡Tu mensaje fue enviado correctamente! Pronto nos pondremos en contacto contigo.
+        </div>
+{% endif %}
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="row align-items-stretch mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <input class="form-control" type="text" name="nombre"
+                                        placeholder="Nombre completo *"
+                                        pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+"
+                                        required />
+                            </div>
+                                <div class="mb-3">
+                                    <input class="form-control" type="email" name="correo"
+                                           placeholder="Correo electrónico *" required />
+                                </div>
+                                <div class="mb-3">
+                                    <input class="form-control" type="tel" name="telefono"
+                                           placeholder="Número telefónico (10 digitos) *"
+                                           pattern="[0-9]{10}" 
+                                           minlength="10"
+                                           maxlength="10"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                           required />
+                                </div>
+                        </div>
+                            <div class="col-md-6">
+                                <div class="mb-3 h-100">
+                                    <textarea class="form-control h-100" name="mensaje"
+                                              placeholder="Escribe tu comentario o pregunta *"
+                                              style="min-height: 150px;" required></textarea>
+                                </div>
+                            </div>
+                    </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary btn-xl text-uppercase" type="submit">
+                                <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                            </button>
+                        </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

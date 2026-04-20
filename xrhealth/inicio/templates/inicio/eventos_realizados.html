@@ -1,0 +1,55 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}Eventos Realizados - XR-Health Training{% endblock %}
+
+{% block contenido %}
+    <div style="padding-top: 72px;"></div>
+    <section class="page-section bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Eventos Realizados</h2>
+                <h3 class="section-subheading text-muted">
+                    Conoce las capacitaciones que ya hemos llevado a cabo.
+                </h3>
+            </div>
+            <div class="row">
+                {% for evento in eventos %}
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        {% if evento.imagen %}
+                            <img src="{{ evento.imagen.url }}" class="card-img-top" alt="{{ evento.nombre }}" style="height: 220px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 220px;">
+                                <i class="fas fa-check-circle fa-4x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success mb-2" style="width: fit-content;">Realizado</span>
+                            <h5 class="card-title">{{ evento.nombre }}</h5>
+                            <p class="card-text text-muted flex-grow-1">{{ evento.descripcion }}</p>
+                            <hr>
+                            <p class="mb-1"><i class="fas fa-calendar-check me-2 text-success"></i><strong>Fecha:</strong> {{ evento.fecha }}</p>
+                            <p class="mb-3"><i class="fas fa-map-marker-alt me-2 text-success"></i><strong>Lugar:</strong> {{ evento.lugar }}</p>
+                            <a href="{% url 'detalle_realizado' evento.id %}" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-users me-2"></i>Ver Lista de Asistentes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-history fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No hay eventos realizados registrados.</h4>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

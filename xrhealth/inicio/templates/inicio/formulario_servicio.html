@@ -1,0 +1,124 @@
+{% extends 'inicio/encabezado.html' %}
+{% load static %}
+
+{% block titulo %}Inscripción a {{ servicio.nombre }} - XR-Health Training{% endblock %}
+
+{% block contenido %}
+<div style="padding-top: 72px;"></div>
+
+<section class="page-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase">Pre-Inscripción</h2>
+            <h3 class="section-subheading text-muted">
+                Servicio: <strong>{{ servicio.nombre }}</strong>
+            </h3>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                {% if inscripcion_exitosa %}
+                <!-- ── Mensaje de confirmación ── -->
+                <div class="card shadow p-4 text-center">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h4 class="fw-bold">¡Inscripción enviada correctamente!</h4>
+                    <p class="text-muted mt-2">
+                        Tu solicitud para el servicio <strong>{{ servicio.nombre }}</strong>
+                        ha sido registrada. Nos pondremos en contacto contigo pronto.
+                    </p>
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'servicios' %}" class="btn btn-primary btn-xl">
+                            <i class="fas fa-arrow-left me-2"></i>Volver a Servicios
+                        </a>
+                        <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>Ir al Inicio
+                        </a>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- ── Formulario ── -->
+                <div class="card shadow p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nombre completo *</label>
+                            <input type="text" class="form-control" name="nombre"
+                                   pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+"
+                                   required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Correo electrónico *</label>
+                            <input type="email" class="form-control" name="correo">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Teléfono (10 digitos)*</label>
+                            <input type="tel" class="form-control" name="telefono"
+                                   pattern="[0-9]{10}" 
+                                    minlength="10"
+                                    maxlength="10"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                    required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ciudad *</label>
+                            <input type="text" class="form-control" name="ciudad">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Estado *</label>
+                            <select class="form-select" name="estado" required>
+                                <option value="" disabled selected>-- Selecciona tu estado --</option>
+                                <option value="Aguascalientes">Aguascalientes</option>
+                                <option value="Baja California">Baja California</option>
+                                <option value="Baja California Sur">Baja California Sur</option>
+                                <option value="Campeche">Campeche</option>
+                                <option value="Chiapas">Chiapas</option>
+                                <option value="Chihuahua">Chihuahua</option>
+                                <option value="Ciudad de México">Ciudad de México</option>
+                                <option value="Coahuila">Coahuila</option>
+                                <option value="Colima">Colima</option>
+                                <option value="Durango">Durango</option>
+                                <option value="Guanajuato">Guanajuato</option>
+                                <option value="Guerrero">Guerrero</option>
+                                <option value="Hidalgo">Hidalgo</option>
+                                <option value="Jalisco">Jalisco</option>
+                                <option value="Estado de México">Estado de México</option>
+                                <option value="Michoacán">Michoacán</option>
+                                <option value="Morelos">Morelos</option>
+                                <option value="Nayarit">Nayarit</option>
+                                <option value="Nuevo León">Nuevo León</option>
+                                <option value="Oaxaca">Oaxaca</option>
+                                <option value="Puebla">Puebla</option>
+                                <option value="Querétaro">Querétaro</option>
+                                <option value="Quintana Roo">Quintana Roo</option>
+                                <option value="San Luis Potosí">San Luis Potosí</option>
+                                <option value="Sinaloa">Sinaloa</option>
+                                <option value="Sonora">Sonora</option>
+                                <option value="Tabasco">Tabasco</option>
+                                <option value="Tamaulipas">Tamaulipas</option>
+                                <option value="Tlaxcala">Tlaxcala</option>
+                                <option value="Veracruz">Veracruz</option>
+                                <option value="Yucatán">Yucatán</option>
+                                <option value="Zacatecas">Zacatecas</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-xl text-uppercase">
+                                <i class="fas fa-paper-plane me-2"></i>Enviar Inscripción
+                            </button>
+                            <a href="{% url 'detalle_servicio' servicio.id %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
